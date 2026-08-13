@@ -1,30 +1,49 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { DM_Sans, Newsreader } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 
-const inter = Inter({ subsets: ['latin'] })
+const sans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  display: 'swap',
+})
+
+const display = Newsreader({
+  subsets: ['latin'],
+  variable: '--font-display',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
-  title: 'Bernie Brunsdon - AI Automation & Full-Stack Developer',
-  description: 'Self-taught full-stack developer specializing in AI automations and web applications. Building scalable solutions with modern tech stack.',
-  keywords: ['AI automation', 'full-stack developer', 'React', 'Next.js', 'TypeScript', 'AI tools', 'web development'],
+  title: 'Bernie Brunsdon | Frontend Developer and AI Automation Builder',
+  description:
+    'Self taught developer building modern web applications and AI powered automation systems that solve real business problems.',
+  keywords: [
+    'frontend developer',
+    'web developer',
+    'AI automation',
+    'JavaScript',
+    'portfolio',
+    'Bernie Brunsdon',
+  ],
   authors: [{ name: 'Bernie Brunsdon' }],
   creator: 'Bernie Brunsdon',
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: 'https://berniebrunsdon.dev',
-    title: 'Bernie Brunsdon - AI Automation & Full-Stack Developer',
-    description: 'Self-taught full-stack developer specializing in AI automations and web applications.',
-    siteName: 'Bernie Brunsdon Portfolio',
+    locale: 'en_ZA',
+    title: 'Bernie Brunsdon | Frontend Developer and AI Automation Builder',
+    description:
+      'Self taught developer building modern web applications and AI powered automation systems.',
+    siteName: 'Bernie Brunsdon',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bernie Brunsdon - AI Automation & Full-Stack Developer',
-    description: 'Self-taught full-stack developer specializing in AI automations and web applications.',
+    title: 'Bernie Brunsdon | Frontend Developer and AI Automation Builder',
+    description:
+      'Self taught developer building modern web applications and AI powered automation systems.',
   },
   robots: {
     index: true,
@@ -39,10 +58,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+      <body className={`${sans.variable} ${display.variable} font-sans`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
@@ -56,4 +75,3 @@ export default function RootLayout({
     </html>
   )
 }
-

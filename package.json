@@ -1,7 +1,7 @@
 {
   "name": "bernie-brunsdon-portfolio",
   "version": "1.0.0",
-  "description": "Personal portfolio website for Bernie Brunsdon - AI automation and full-stack developer",
+  "description": "Personal portfolio for Bernie Brunsdon, frontend developer and AI automation builder",
   "private": true,
   "scripts": {
     "dev": "next dev",

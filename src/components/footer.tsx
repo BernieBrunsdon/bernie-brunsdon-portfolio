@@ -1,7 +1,10 @@
 "use client"
 
-import { motion } from 'framer-motion'
-import { Github, Linkedin, Mail, Heart } from 'lucide-react'
+import { Github, Linkedin, Mail } from 'lucide-react'
+
+const GITHUB = 'https://github.com/BernieBrunsdon'
+const LINKEDIN = 'https://www.linkedin.com/in/bernie-brunsdon-4920a523a'
+const EMAIL = 'mailto:bernie@appifyai.com'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -14,124 +17,80 @@ export function Footer() {
   }
 
   return (
-    <footer className="bg-card border-t border-border">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="md:col-span-2"
-          >
-            <h3 className="text-2xl font-bold gradient-text mb-4">
+    <footer className="border-t border-border bg-background">
+      <div className="container mx-auto py-12">
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-10">
+          <div className="max-w-md">
+            <p className="font-display text-xl font-medium mb-3">
               Bernie Brunsdon
-            </h3>
-            <p className="text-muted-foreground mb-6 max-w-md">
-              AI automation and full-stack developer building the future of intelligent applications. 
-              Let's create something amazing together.
             </p>
-            
-            {/* Social Links */}
-            <div className="flex space-x-4">
-              {[
-                { icon: Github, href: 'https://github.com/berniebrunsdon', label: 'GitHub' },
-                { icon: Linkedin, href: 'https://linkedin.com/in/berniebrunsdon', label: 'LinkedIn' },
-                { icon: Mail, href: 'mailto:bernie@example.com', label: 'Email' }
-              ].map((social) => (
-                <motion.a
-                  key={social.label}
-                  href={social.href}
-                  target={social.href.startsWith('mailto:') ? '_self' : '_blank'}
-                  rel={social.href.startsWith('mailto:') ? '' : 'noopener noreferrer'}
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="p-3 rounded-lg bg-secondary hover:bg-accent transition-colors"
-                  aria-label={social.label}
-                >
-                  <social.icon className="h-5 w-5" />
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Frontend developer and AI automation builder. Self taught,
+              practical, and looking for a first professional software role.
+            </p>
+          </div>
 
-          {/* Quick Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            viewport={{ once: true }}
-          >
-            <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              {[
-                { name: 'Home', href: '#home' },
-                { name: 'Projects', href: '#projects' },
-                { name: 'About', href: '#about' },
-                { name: 'Skills', href: '#skills' },
-                { name: 'Contact', href: '#contact' }
-              ].map((link) => (
-                <li key={link.name}>
-                  <motion.a
-                    href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      scrollToSection(link.href)
-                    }}
-                    whileHover={{ x: 5 }}
-                    className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          <div className="flex flex-col sm:flex-row gap-10">
+            <div>
+              <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground mb-3">
+                Navigate
+              </p>
+              <ul className="space-y-2 text-sm">
+                {[
+                  { name: 'Home', href: '#home' },
+                  { name: 'About', href: '#about' },
+                  { name: 'Work', href: '#work' },
+                  { name: 'Skills', href: '#skills' },
+                  { name: 'Contact', href: '#contact' },
+                ].map((link) => (
+                  <li key={link.name}>
+                    <button
+                      onClick={() => scrollToSection(link.href)}
+                      className="text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {link.name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground mb-3">
+                Connect
+              </p>
+              <div className="flex gap-3">
+                {[
+                  { icon: Github, href: GITHUB, label: 'GitHub' },
+                  { icon: Linkedin, href: LINKEDIN, label: 'LinkedIn' },
+                  { icon: Mail, href: EMAIL, label: 'Email' },
+                ].map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target={social.href.startsWith('mailto:') ? undefined : '_blank'}
+                    rel={
+                      social.href.startsWith('mailto:')
+                        ? undefined
+                        : 'noopener noreferrer'
+                    }
+                    className="p-2 border border-border text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-colors"
+                    aria-label={social.label}
                   >
-                    {link.name}
-                  </motion.a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <h4 className="text-lg font-semibold mb-4">Get in Touch</h4>
-            <div className="space-y-2 text-muted-foreground">
-              <p>bernie@example.com</p>
-              <p>+1 (555) 123-4567</p>
-              <p>San Francisco, CA</p>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Bottom Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="border-t border-border mt-8 pt-8"
-        >
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-muted-foreground text-sm">
-              © {currentYear} Bernie Brunsdon. All rights reserved.
-            </p>
-            
-            <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-              <span>Made with</span>
-              <motion.div
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 1, repeat: Infinity }}
-              >
-                <Heart className="h-4 w-4 text-red-500 fill-current" />
-              </motion.div>
-              <span>using Next.js & Framer Motion</span>
+                    <social.icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
-        </motion.div>
+        </div>
+
+        <div className="border-t border-border mt-10 pt-6">
+          <p className="text-xs text-muted-foreground">
+            © {currentYear} Bernie Brunsdon
+          </p>
+        </div>
       </div>
     </footer>
   )
 }
-

@@ -1,216 +1,220 @@
 "use client"
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { ExternalLink, Github, ArrowRight } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Project } from '@/types'
 
 const projects: Project[] = [
   {
-    id: '1',
-    name: 'AppifyAI',
-    description: 'Voice agent builder using OpenAI API',
-    longDescription: 'A comprehensive platform for creating custom voice agents powered by OpenAI\'s latest models. Features include real-time voice processing, custom personality training, and seamless API integration.',
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop',
-    techStack: ['React', 'Next.js', 'OpenAI API', 'WebRTC', 'TypeScript'],
-    tags: ['AI', 'Voice', 'API Integration', 'Real-time'],
-    liveUrl: 'https://appifyai.example.com',
-    githubUrl: 'https://github.com/berniebrunsdon/appifyai',
-    featured: true
+    id: 'appify-ai',
+    name: 'Appify AI',
+    tagline:
+      'A website and app where clients create accounts, build a voice agent and listen back to it.',
+    problem:
+      'Businesses need a practical way to create and test voice agents without complex setup.',
+    whatIBuilt:
+      'A full website and application where clients can sign up, build a voice agent and play it back. Includes account creation, agent building and playback.',
+    image: '/projects/appify-ai.png',
+    techStack: ['Next.js', 'JavaScript', 'AI APIs', 'Authentication', 'Web Applications'],
+    liveUrl: 'https://www.appifyai.com',
+    featured: true,
   },
   {
-    id: '2',
-    name: 'TaskFlow',
-    description: 'Full-stack task automation app',
-    longDescription: 'An intelligent task management system with AI-powered automation workflows. Includes team collaboration features, deadline tracking, and automated task prioritization.',
-    image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=800&h=600&fit=crop',
-    techStack: ['Next.js', 'Supabase', 'Prisma', 'Tailwind CSS', 'Framer Motion'],
-    tags: ['Full Stack', 'Automation', 'Database', 'Real-time'],
-    liveUrl: 'https://taskflow.example.com',
-    githubUrl: 'https://github.com/berniebrunsdon/taskflow',
-    featured: true
+    id: 'outbound-growth',
+    name: 'Outbound Growth',
+    tagline:
+      'A website and app where clients can monitor and track outbound sales activity.',
+    problem:
+      'Outbound teams and clients need clear visibility into daily sales activity and progress.',
+    whatIBuilt:
+      'A business website paired with an application for monitoring and tracking activity across outbound workflows.',
+    image: '/projects/outbound-growth.png',
+    techStack: ['Next.js', 'JavaScript', 'Web Applications', 'Dashboards', 'Authentication'],
+    liveUrl: 'https://www.outbound-growth.com',
+    featured: true,
   },
   {
-    id: '3',
-    name: 'InsightHub',
-    description: 'Dashboard for AI data analysis',
-    longDescription: 'A powerful analytics dashboard that processes large datasets using AI algorithms. Features include real-time data visualization, predictive analytics, and custom report generation.',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop',
-    techStack: ['React', 'D3.js', 'Python', 'FastAPI', 'PostgreSQL'],
-    tags: ['Data Science', 'AI', 'Visualization', 'Analytics'],
-    liveUrl: 'https://insighthub.example.com',
-    githubUrl: 'https://github.com/berniebrunsdon/insighthub',
-    featured: true
+    id: 'sdr-tracker',
+    name: 'SDR Tracker',
+    tagline: 'An app businesses can use to capture and manage SDR data.',
+    problem:
+      'Businesses need a simple place to capture SDR activity and keep sales data organised.',
+    whatIBuilt:
+      'A web application built around capturing SDR data for real sales workflows. Live link coming soon.',
+    image: '',
+    techStack: ['JavaScript', 'Web Applications', 'Data Tracking', 'Authentication'],
+    featured: true,
   },
   {
-    id: '4',
-    name: 'AutoFlow',
-    description: 'No-code automation platform',
-    longDescription: 'A visual workflow builder that allows users to create complex automations without coding. Integrates with 100+ popular services and includes AI-powered workflow suggestions.',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop',
-    techStack: ['Vue.js', 'Node.js', 'MongoDB', 'WebSocket', 'Docker'],
-    tags: ['No-Code', 'Automation', 'Integration', 'Workflow'],
-    liveUrl: 'https://autoflow.example.com',
-    githubUrl: 'https://github.com/berniebrunsdon/autoflow',
-    featured: true
-  }
+    id: 'garden-route-countertops',
+    name: 'Garden Route Countertops',
+    tagline:
+      'A website and app for a real countertop business, where clients can change the countertop they want.',
+    problem:
+      'A countertop business needed an online presence and a way for clients to explore and select countertop options.',
+    whatIBuilt:
+      'A business website and application for Garden Route Countertops. Clients can browse the site and use the app to change the countertop they want.',
+    image: '/projects/garden-route-countertops.png',
+    techStack: ['HTML', 'CSS', 'JavaScript', 'Interactive UI', 'Responsive Design'],
+    liveUrl: 'https://www.gardenroutecountertops.co.za',
+    featured: true,
+  },
+  {
+    id: 'kitchen-visualizer',
+    name: 'Kitchen Visualizer',
+    tagline: 'An interactive kitchen finish visualizer for exploring material options.',
+    problem:
+      'Customers need a clearer way to see how different kitchen finishes and materials look before deciding.',
+    whatIBuilt:
+      'An interactive visualizer where users can explore kitchen finish options in a simple frontend experience.',
+    image: '/projects/kitchen-visualizer.png',
+    techStack: ['HTML', 'CSS', 'JavaScript', 'Interactive UI'],
+    liveUrl: 'https://kitchen-visualizer-pi.vercel.app/',
+    featured: true,
+  },
 ]
+
+function ProjectVisual({ name, image }: { name: string; image?: string }) {
+  if (image) {
+    return (
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b lg:border-b-0 lg:border-r border-border bg-muted">
+        <Image
+          src={image}
+          alt={`${name} screenshot`}
+          fill
+          className="object-cover object-top"
+          sizes="(max-width: 1024px) 100vw, 40vw"
+        />
+      </div>
+    )
+  }
+
+  const initials = name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase()
+
+  return (
+    <div className="relative aspect-[16/10] w-full overflow-hidden border-b lg:border-b-0 lg:border-r border-border bg-secondary">
+      <div className="absolute inset-0 bg-[linear-gradient(135deg,hsl(var(--secondary))_0%,hsl(var(--muted))_100%)]" />
+      <div className="absolute inset-0 opacity-40 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:24px_24px]" />
+      <div className="absolute inset-0 flex items-end justify-between p-5">
+        <span className="font-display text-2xl text-foreground/80">{initials}</span>
+        <span className="text-xs uppercase tracking-[0.12em] text-muted-foreground">
+          Project
+        </span>
+      </div>
+    </div>
+  )
+}
 
 export function FeaturedProjects() {
   return (
-    <section id="projects" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="work" className="py-20 md:py-28 border-t border-border bg-muted/40">
+      <div className="container mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.45 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="max-w-2xl mb-14"
         >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-            Featured <span className="gradient-text">Projects</span>
+          <p className="text-sm uppercase tracking-[0.14em] text-muted-foreground mb-3">
+            Work
+          </p>
+          <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight mb-4">
+            Selected projects
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            A showcase of my latest work in AI automation, full-stack development, 
-            and innovative solutions that solve real-world problems.
+          <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
+            Practical work for real businesses and real workflows: websites,
+            applications and AI tools I have built and deployed.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="space-y-8">
           {projects.map((project, index) => (
-            <motion.div
+            <motion.article
               key={project.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              transition={{ duration: 0.45, delay: index * 0.04 }}
               viewport={{ once: true }}
-              whileHover={{ y: -5 }}
-              className="group relative bg-card rounded-2xl overflow-hidden border border-border hover:border-primary/50 transition-all duration-300"
+              className="bg-card border border-border overflow-hidden"
             >
-              {/* Project Image */}
-              <div className="relative h-48 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                
-                {/* Overlay Links */}
-                <div className="absolute top-4 right-4 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  {project.liveUrl && (
-                    <motion.a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="p-2 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors"
-                    >
-                      <ExternalLink className="h-4 w-4 text-white" />
-                    </motion.a>
-                  )}
-                  {project.githubUrl && (
-                    <motion.a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="p-2 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors"
-                    >
-                      <Github className="h-4 w-4 text-white" />
-                    </motion.a>
-                  )}
+              <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-start">
+                <div className="lg:col-span-5">
+                  <ProjectVisual name={project.name} image={project.image} />
+                </div>
+
+                <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col">
+                  <h3 className="font-display text-2xl font-medium tracking-tight mb-2">
+                    {project.name}
+                  </h3>
+                  <p className="text-muted-foreground mb-6">{project.tagline}</p>
+
+                  <div className="space-y-4 text-sm sm:text-base mb-6">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground mb-1">
+                        Problem
+                      </p>
+                      <p className="text-foreground/90 leading-relaxed">
+                        {project.problem}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground mb-1">
+                        What I built
+                      </p>
+                      <p className="text-foreground/90 leading-relaxed">
+                        {project.whatIBuilt}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground mb-2">
+                        Technologies
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {project.techStack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2.5 py-1 text-xs border border-border text-muted-foreground"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-auto flex flex-wrap gap-3">
+                    {project.liveUrl ? (
+                      <Button size="sm" asChild>
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Live Demo
+                          <ExternalLink className="ml-2 h-3.5 w-3.5" />
+                        </a>
+                      </Button>
+                    ) : (
+                      <p className="text-sm text-muted-foreground self-center">
+                        Live link coming soon
+                      </p>
+                    )}
+                  </div>
                 </div>
               </div>
-
-              {/* Project Content */}
-              <div className="p-6">
-                <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
-                  {project.name}
-                </h3>
-                <p className="text-muted-foreground mb-4 line-clamp-2">
-                  {project.description}
-                </p>
-
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.techStack.slice(0, 3).map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-1 bg-secondary text-secondary-foreground text-xs rounded-full"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {project.techStack.length > 3 && (
-                    <span className="px-2 py-1 bg-secondary text-secondary-foreground text-xs rounded-full">
-                      +{project.techStack.length - 3} more
-                    </span>
-                  )}
-                </div>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1 mb-4">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-1 bg-primary/10 text-primary text-xs rounded-md"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Action Buttons */}
-                <div className="flex space-x-2">
-                  {project.liveUrl && (
-                    <Button
-                      size="sm"
-                      className="flex-1 group/btn"
-                      onClick={() => window.open(project.liveUrl, '_blank')}
-                    >
-                      View Live
-                      <ExternalLink className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-                    </Button>
-                  )}
-                  {project.githubUrl && (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="flex-1 group/btn"
-                      onClick={() => window.open(project.githubUrl, '_blank')}
-                    >
-                      <Github className="mr-2 h-4 w-4" />
-                      Code
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
-
-        {/* View All Projects Button */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="text-center mt-12"
-        >
-          <Button
-            size="lg"
-            variant="outline"
-            className="group"
-          >
-            View All Projects
-            <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-          </Button>
-        </motion.div>
       </div>
     </section>
   )
 }
-
