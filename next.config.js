@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  outputFileTracingRoot: __dirname,
+  // Keep config minimal for reliable Vercel builds
 }
 
 module.exports = nextConfig
-
