@@ -11,11 +11,11 @@ const projects: Project[] = [
     id: 'appify-ai',
     name: 'Appify AI',
     tagline:
-      'A website and app where clients create accounts, build a voice agent and listen back to it.',
+      'A website and app where clients create accounts, design their own voice bots and speak with them directly in the app.',
     problem:
-      'Businesses need a practical way to create and test voice agents without complex setup.',
+      'Businesses need a practical way to create, customise and talk to voice agents without complex setup.',
     whatIBuilt:
-      'A full website and application where clients can sign up, build a voice agent and play it back. Includes account creation, agent building and playback.',
+      'A full website and application where clients can create accounts, design their own voice bots and hold live conversations with them inside the app.',
     image: '/projects/appify-ai.png',
     techStack: ['Next.js', 'JavaScript', 'AI APIs', 'Authentication', 'Web Applications'],
     liveUrl: 'https://www.appifyai.com',
@@ -43,7 +43,7 @@ const projects: Project[] = [
       'Businesses need a simple place to capture SDR activity and keep sales data organised.',
     whatIBuilt:
       'A web application built around capturing SDR data for real sales workflows. Live link coming soon.',
-    image: '',
+    image: '/projects/sdr-tracker.png',
     techStack: ['JavaScript', 'Web Applications', 'Data Tracking', 'Authentication'],
     featured: true,
   },
@@ -214,6 +214,29 @@ export function FeaturedProjects() {
             </motion.article>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          viewport={{ once: true }}
+          className="mt-12 max-w-2xl"
+        >
+          <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-4">
+            These are a selection of the projects I&apos;ve built. I&apos;ve
+            also worked on a range of smaller applications, experiments, AI
+            tools and web projects while developing my skills.
+          </p>
+          <a
+            href="https://github.com/BernieBrunsdon"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center text-sm font-medium text-foreground hover:text-primary transition-colors"
+          >
+            View all projects on GitHub
+            <ExternalLink className="ml-2 h-3.5 w-3.5" />
+          </a>
+        </motion.div>
       </div>
     </section>
   )

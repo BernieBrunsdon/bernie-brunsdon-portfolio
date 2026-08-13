@@ -25,6 +25,10 @@ const skillGroups: SkillGroup[] = [
       'AI chatbots',
       'Voice agents',
       'Business and workflow automation',
+      'Large language models (LLMs)',
+      'Make.com',
+      'n8n',
+      'Vapi',
     ],
   },
   {
@@ -43,6 +47,8 @@ const skillGroups: SkillGroup[] = [
   {
     title: 'Tools',
     skills: [
+      'Cursor',
+      'Claude Code',
       'Git',
       'GitHub',
       'Vercel',
@@ -70,7 +76,8 @@ export function TechStack() {
           </h2>
           <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
             Technologies I use to ship websites, web apps and automation
-            systems. I also hold HTML/CSS and JavaScript certifications.
+            systems. I also hold freeCodeCamp certifications in Responsive Web
+            Design and JavaScript Algorithms and Data Structures.
           </p>
         </motion.div>
 
@@ -105,17 +112,33 @@ export function TechStack() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.1 }}
           viewport={{ once: true }}
-          className="mt-14 pt-10 border-t border-border max-w-3xl"
+          className="mt-14 pt-10 border-t border-border max-w-3xl space-y-8"
         >
-          <h3 className="font-display text-xl md:text-2xl font-medium mb-3">
-            Business background
-          </h3>
-          <p className="text-muted-foreground leading-relaxed">
-            Experience in SaaS sales and business development means I understand
-            customer problems, requirements gathering, lead generation, CRM
-            systems, sales workflows and where automation actually helps. That
-            context shapes how I design and build software.
-          </p>
+          <div>
+            <h3 className="font-display text-xl md:text-2xl font-medium mb-3">
+              AI tooling
+            </h3>
+            <p className="text-muted-foreground leading-relaxed">
+              I have extensive hands on experience with large language models
+              and AI coding tools. I adopted these tools early and use them
+              daily across research, implementation and debugging. I am
+              especially strong with Cursor, and I also work confidently
+              with Claude Code and other LLM based development tools as part of a
+              disciplined workflow.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-display text-xl md:text-2xl font-medium mb-3">
+              Business background
+            </h3>
+            <p className="text-muted-foreground leading-relaxed">
+              Experience in SaaS sales and business development means I understand
+              customer problems, requirements gathering, lead generation, CRM
+              systems, sales workflows and where automation actually helps. That
+              context shapes how I design and build software.
+            </p>
+          </div>
         </motion.div>
       </div>
     </section>
